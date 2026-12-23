@@ -1,0 +1,10 @@
+import json, sys
+sys.stdout.reconfigure(encoding='utf-8')
+h = json.load(open('data/processed/homicides.json', encoding='utf-8'))
+print([(s['code'], s['name'], s['counts'][-1], s['rates'][-1]) for s in h['states']])
+n = json.load(open('data/curated/narrative.json', encoding='utf-8'))
+print([ (e['id'], e['from'], e['to'], e['title']) for e in n['eras']])
+print(list(n['years'].keys())[:3], n['years']['2026']['events'])
+t = json.load(open('data/curated/tourists.json', encoding='utf-8'))
+print(t['note'])
+print(json.dumps(t['items'][0], ensure_ascii=False))

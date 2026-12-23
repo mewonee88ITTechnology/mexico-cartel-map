@@ -1,0 +1,19 @@
+# runtime sharing / downloaded tools
+share/
+tools/
+
+# screenshots and local test artifacts
+shots/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

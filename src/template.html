@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b10">
+  <title>Мексика: карта насилия, картелей и безопасных маршрутов · 2000–2026</title>
+  <meta name="description" content="Интерактивный атлас Мексики: убийства и горячие точки, присутствие картелей, хроника 2000–2026 и относительно безопасные туристические направления.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ff5a36' stroke-width='3'/%3E%3Cpath d='M32 10v44M10 32h44' stroke='%23ff5a36' stroke-width='2' opacity='.55'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffb347'/%3E%3C/svg%3E">
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+  <a class="skip-link" href="#atlas">Перейти к карте</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="Атлас риска — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M20 11l2.6 6.4L29 20l-6.4 2.6L20 29l-2.6-6.4L11 20l6.4-2.6z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong>АТЛАС РИСКА</strong><span>Мексика · 2000–2026</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы страницы">
+        <a href="#atlas">Карта</a>
+        <a href="#chronicle">Хроника</a>
+        <a href="#cartels">Картели</a>
+        <a href="#travel">Туризм</a>
+        <button class="nav-method" type="button" data-open="method">Методология</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================= HERO ======================= -->
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Интерактивный атлас · срез на 22.12.2026</p>
+        <h1 id="heroTitle">Мексика: <em>насилие</em>, картели и&nbsp;безопасные маршруты</h1>
+        <p class="lede">27 лет войны с наркокартелями — на одной карте. Двигайте таймлайн от 2000 к 2026 году, включайте слои и смотрите, как менялись горячие точки, влияние группировок и цена спокойствия для туристов.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#atlas">Открыть карту <span aria-hidden="true">→</span></a>
+          <button class="btn btn-ghost" type="button" data-open="method">Как считали</button>
+        </div>
+        <ul class="hero-hints" aria-label="Подсказки">
+          <li><kbd>Пробел</kbd> пуск / пауза</li>
+          <li><kbd>←</kbd><kbd>→</kbd> по годам</li>
+          <li>Клик по штату — детали</li>
+        </ul>
+      </div>
+      <aside class="hero-stats" aria-label="Ключевые цифры">
+        <div class="hs-card">
+          <span class="hs-label">Убийств в 2025</span>
+          <strong id="hero2025">20 428</strong>
+          <span class="hs-sub" id="hero2025sub">−19,8% к 2024 · SESNSP</span>
+        </div>
+        <div class="hs-card">
+          <span class="hs-label">Убийств за янв–ноя 2026</span>
+          <strong id="hero2026">12 389</strong>
+          <span class="hs-sub">новая методология · без фемицидов</span>
+        </div>
+        <div class="hs-card hs-alert">
+          <span class="hs-label">Разрыв с INEGI за 2025</span>
+          <strong>+21,2%</strong>
+          <span class="hs-sub">29 488 смертей по INEGI против 24 348 у SESNSP</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======================= ATLAS ======================= -->
+    <section class="atlas wrap" id="atlas" aria-labelledby="atlasTitle">
+      <div class="atlas-head">
+        <div>
+          <p class="eyebrow">01 · Карта</p>
+          <h2 id="atlasTitle">Где убивают, кто правит и&nbsp;куда едут</h2>
+        </div>
+        <p class="atlas-hint">Клик по штату — подробности. Колесо мыши — зум, перетаскивание — панорама. Маркеры тоже кликабельны.</p>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="map-card" id="mapCard">
+          <div class="map-topbar">
+            <div class="metric-switch" role="group" aria-label="Показатель раскраски штатов">
+              <button class="ms-btn is-active" type="button" data-metric="rate" aria-pressed="true">Ставка на 100 тыс.</button>
+              <button class="ms-btn" type="button" data-metric="count" aria-pressed="false">Число убийств</button>
+            </div>
+            <div class="map-top-actions">
+              <span class="map-top-status" id="mapStatus">все слои включены</span>
+              <div class="zoom-group" role="group" aria-label="Масштаб карты">
+                <button class="icon-btn" type="button" id="zoomOut" aria-label="Уменьшить масштаб" title="Уменьшить">−</button>
+                <button class="icon-btn" type="button" id="zoomIn" aria-label="Увеличить масштаб" title="Увеличить">+</button>
+                <button class="icon-btn icon-reset" type="button" id="zoomReset" aria-label="Сбросить масштаб" title="Сбросить вид">1:1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-wrap" id="mapWrap">
+            <svg id="map" viewBox="0 0 1000 640" role="img" aria-labelledby="mapTitle mapDesc" tabindex="-1">
+              <title id="mapTitle">Карта Мексики: убийства, очаги насилия, картели и туристические места</title>
+              <desc id="mapDesc">Интерактивная карта 32 штатов Мексики. Цвет штата показывает ставку или число убийств за выбранный год, красные круги — городские очаги насилия, цветные значки — картели, бирюзовые и янтарные ромбы — туристические направления.</desc>
+              <defs>
+                <radialGradient id="hotGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe4a8" stop-opacity=".95"/>
+                  <stop offset="26%" stop-color="#ff9a4d" stop-opacity=".72"/>
+                  <stop offset="58%" stop-color="#ff5a36" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#ff3b2f" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f2233"/>
+                  <stop offset="48%" stop-color="#0a1622"/>
+                  <stop offset="100%" stop-color="#060c13"/>
+                </linearGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="1000" height="640" fill="url(#oceanGrad)"/>
+              <g id="viewport">
+                <g id="graticule" aria-hidden="true"></g>
+                <g id="neighbours" aria-hidden="true"></g>
+                <g id="states"></g>
+                <g id="stateLabels" aria-hidden="true"></g>
+                <g id="hotspotLayer"></g>
+                <g id="cartelLayer" aria-hidden="true"></g>
+                <g id="touristLayer"></g>
+                <g id="labelLayer" aria-hidden="true"></g>
+                <g id="countryLabels" aria-hidden="true"></g>
+              </g>
+            </svg>
+
+            <div class="year-stamp" id="yearStamp" aria-hidden="true">
+              <span class="ys-year" id="stampYear">2026</span>
+              <span class="ys-note" id="stampNote">янв–ноя · новая методология</span>
+            </div>
+
+            <div class="map-tooltip" id="tooltip" role="tooltip" hidden></div>
+          </div>
+
+          <div class="map-legend" id="mapLegend" aria-label="Условные обозначения"></div>
+
+          <div class="timeline" id="timeline">
+            <div class="tl-top">
+              <button class="play-btn" id="playBtn" type="button" aria-label="Воспроизвести хронологию" aria-pressed="false">
+                <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                <svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+              </button>
+              <div class="tl-title">
+                <span class="tl-year" id="tlYear">2026</span>
+                <span class="tl-era" id="tlEra">Раскол CDS, смерть Эль Менчо и спорное снижение</span>
+              </div>
+              <div class="tl-stats">
+                <span class="tl-count" id="tlCount">12 389 убийств</span>
+                <span class="tl-rate" id="tlRate">10,1 на 100 тыс. · аннуализировано</span>
+              </div>
+            </div>
+            <div class="tl-bars" id="tlBars" aria-label="Число убийств по годам. Нажмите на столбец, чтобы выбрать год."></div>
+            <div class="tl-axis" id="tlAxis" aria-hidden="true"></div>
+            <div class="tl-slider-wrap">
+              <input type="range" id="yearSlider" min="0" max="26" step="1" value="26" aria-label="Год на карте" aria-valuetext="2026 год">
+              <div class="tl-ticks" id="tlTicks" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="sidePanel" aria-label="Пояснения к выбранному году">
+          <div class="side-scroll" id="sideScroll">
+            <div class="panel-block kpi-block" id="kpiBlock"></div>
+            <div class="panel-block narrative-block">
+              <div class="panel-head">
+                <span class="eyebrow" id="narrEra">Эпоха · 2024–2026</span>
+                <span class="mini-tag" id="narrTag">янв–ноя · новая методология</span>
+              </div>
+              <h3 id="narrTitle">Смерть Эль Менчо и спорные цифры</h3>
+              <p id="narrText"></p>
+              <ul class="events" id="narrEvents"></ul>
+            </div>
+            <div class="panel-block layers-block">
+              <h4 class="block-title">Слои карты</h4>
+              <div class="layer-toggles" id="layerToggles">
+                <label class="switch-row"><span class="switch-text"><strong>Раскраска штатов</strong><small>ставка или число убийств</small></span><input type="checkbox" data-layer="choro" checked><span class="switch" aria-hidden="true"></span></label>
+                <label class="switch-row"><span class="switch-text"><strong>Очаги насилия</strong><small>красные полупрозрачные круги</small></span><input type="checkbox" data-layer="hotspots" checked><span class="switch" aria-hidden="true"></span></label>
+                <label class="switch-row"><span class="switch-text"><strong>Картели и фильтр</strong><small>значки опорных штатов и чипы</small></span><input type="checkbox" data-layer="cartels" checked><span class="switch" aria-hidden="true"></span></label>
+                <label class="switch-row"><span class="switch-text"><strong>Туристические места</strong><small>оценка 2025–2026, не история</small></span><input type="checkbox" data-layer="tourism" checked><span class="switch" aria-hidden="true"></span></label>
+              </div>
+            </div>
+            <div class="panel-block cartel-filter-block">
+              <div class="block-head">
+                <h4 class="block-title">Картели на карте</h4>
+                <button class="link-btn" type="button" id="clearCartel" hidden>Сбросить</button>
+              </div>
+              <p class="micro">Нажмите на картель, чтобы подсветить штаты его присутствия. Без выбора показаны только опорные штаты (уровень 3).</p>
+              <div class="cartel-chips" id="cartelChips"></div>
+              <div class="presence-legend"><span><b>3</b> опорный</span><span><b>2</b> сильное</span><span><b>1</b> ячейки</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="map-footnote"><strong>Как читать карту.</strong> Цвет штата — умышленные убийства по данным SESNSP (дела прокуратур). Крутизна красного круга — экспертный индекс интенсивности городского очага, а не официальная муниципальная статистика. Значки картелей — интерпретация открытых источников. 2026 год — январь–ноябрь по новой методологии RNID, ставка аннуализирована. <button class="inline-link" type="button" data-open="method">Подробнее о методологии →</button></p>
+    </section>
+
+    <!-- ======================= CHRONICLE ======================= -->
+    <section class="section wrap" id="chronicle" aria-labelledby="chronTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Хроника</p>
+          <h2 id="chronTitle">27 лет насилия: сводка и хронология</h2>
+        </div>
+        <p class="section-lede">Главное за 2000–2026 годы — в шести тезисах и четырёх цифрах. Ниже — пять эпох и подробная хронология по годам: нажмите на любой год, чтобы открыть его на карте.</p>
+      </div>
+
+      <div class="summary" id="summaryBlock" aria-label="Общая сводка"></div>
+
+      <div class="sub-head" id="eras">
+        <div>
+          <h3 class="sub-title">Пять эпох</h3>
+          <p class="sub-lede">Относительное затишье начала 2000-х, война Кальдерона, фрагментация картелей, рекордные годы и спорное снижение 2025–2026. Нажмите на эпоху, чтобы открыть её первый год на карте.</p>
+        </div>
+      </div>
+      <div class="era-grid" id="eraGrid"></div>
+
+      <div class="chron" id="chronBlock" aria-labelledby="chronListTitle">
+        <div class="chron-head">
+          <div>
+            <h3 class="sub-title" id="chronListTitle">Подробная хронология: 2000–2026</h3>
+            <p class="sub-lede">Каждый год — заголовок, короткий абзац и три ключевых события. Карточка кликабельна: она открывает этот год на карте.</p>
+          </div>
+          <div class="chron-jump" id="chronJump" role="group" aria-label="Перейти к эпохе"></div>
+        </div>
+        <div class="chron-list" id="chronList"></div>
+      </div>
+    </section>
+
+    <!-- ======================= CARTELS ======================= -->
+    <section class="section wrap" id="cartels" aria-labelledby="cartelsTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · Картели</p>
+          <h2 id="cartelsTitle">Кто есть кто и где они сидят</h2>
+        </div>
+        <p class="section-lede">14 ключевых организаций, определивших карту насилия. Главный игрок 2026 года — CJNG: по нашей оценке, 10 опорных штатов из 32, больше, чем у любой другой группы. Столбики показывают число штатов присутствия по годам (2000–2026). Кнопка «Показать на карте» включает фильтр и открывает год пика влияния группы.</p>
+      </div>
+      <div class="cartel-grid" id="cartelGrid"></div>
+      <p class="section-note">Присутствие картелей — интерпретативный синтез ACLED, InSight Crime, CFR, DEA, FCDO, El País, Mexico News Daily и International Crisis Group. Уровни: 3 — опорный штат / доминирование, 2 — сильное присутствие или борьба, 1 — ячейки. Границы влияния текучи и не имеют официального статуса.</p>
+    </section>
+
+    <!-- ======================= TRAVEL ======================= -->
+    <section class="section wrap" id="travel" aria-labelledby="travelTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 · Туризм</p>
+          <h2 id="travelTitle">Куда ехать, а куда — не стоит</h2>
+        </div>
+        <p class="section-lede">Относительные оценки на 2025–2026 годы: ставка убийств в штате, рекомендации FCDO Великобритании и сообщения СМИ. Это не гарантия безопасности — перед поездкой проверяйте официальные рекомендации своей страны.</p>
+      </div>
+      <div class="travel-tabs" id="travelTabs" role="tablist" aria-label="Фильтр туристических мест"></div>
+      <div class="travel-grid" id="travelGrid"></div>
+      <p class="section-note">Бирюзовый — относительно безопасно; янтарный — популярно, но есть локальные риски; розовый — не рекомендуется. Оценки относятся к 2025–2026 годам и не меняются при движении таймлайна.</p>
+    </section>
+
+    <!-- ======================= ABOUT ======================= -->
+    <section class="section wrap" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">05 · Цифры</p>
+          <h2 id="aboutTitle">Что важно знать перед выводами</h2>
+        </div>
+      </div>
+      <div class="care-grid">
+        <article class="care-card">
+          <span class="care-num">01</span>
+          <h3>Дела — не тела</h3>
+          <p>Основной ряд — умышленные убийства (<em>homicidio doloso</em>) из статистики SESNSP: дела, открытые прокуратурами штатов. INEGI по свидетельствам о смерти насчитал в 2025 году 29 488 убийств против 24 348 убийств и фемицидов у SESNSP — разрыв 21,2%, максимум за 11 лет.</p>
+        </article>
+        <article class="care-card">
+          <span class="care-num">02</span>
+          <h3>2026 год — неполный</h3>
+          <p>Доступны данные только за январь–ноябрь, и они собраны по новой методологии RNID. Абсолютное число случаев неполное; ставка аннуализирована (×12/11), а годовое изменение к 2025 году не рассчитывается. Прямое сравнение с прежними годами приблизительное.</p>
+        </article>
+        <article class="care-card">
+          <span class="care-num">03</span>
+          <h3>Карта — интерпретация</h3>
+          <p>Очаги насилия — экспертный индекс городов, а не официальная муниципальная статистика. Влияние картелей реконструировано по открытым источникам: оно перекрывается, оспаривается и меняется быстрее, чем обновляются данные. Отсутствие значка не означает отсутствия группировки.</p>
+        </article>
+      </div>
+      <div class="about-cta">
+        <button class="btn btn-primary" type="button" data-open="method">Методология и источники <span aria-hidden="true">→</span></button>
+        <a class="btn btn-ghost" href="#atlas">Вернуться к карте</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <strong>АТЛАС РИСКА · МЕКСИКА</strong>
+        <p>Исследовательский дата-проект о географии насилия, картелях и туристических рисках. Данные и тексты — срез на 22 декабря 2026 года. Не является рекомендацией для поездок или юридической консультацией.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Навигация в подвале">
+        <a href="#atlas">Карта</a>
+        <a href="#chronicle">Хроника</a>
+        <a href="#cartels">Картели</a>
+        <a href="#travel">Туризм</a>
+        <a href="#about">Цифры</a>
+        <button type="button" data-open="method">Методология</button>
+      </nav>
+      <p class="foot-note">Сделано на открытых данных: SESNSP (через зеркала lapanquecita и Mexico Evalúa), CONAPO, ACLED, InSight Crime, CFR, FCDO, Mexico News Daily, El País, International Crisis Group.</p>
+    </div>
+  </footer>
+
+  <!-- ======================= STATE DRAWER ======================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="stateDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-inner" id="drawerInner"></div>
+  </aside>
+
+  <!-- ======================= METHOD MODAL ======================= -->
+  <div class="modal" id="methodModal" role="dialog" aria-modal="true" aria-labelledby="methodTitle" hidden>
+    <div class="modal-backdrop" data-close="method"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Справка</p>
+          <h2 id="methodTitle">Методология и источники</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close="method" aria-label="Закрыть окно">×</button>
+      </div>
+      <div class="modal-body" id="methodBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>/*__DATA__*/</script>
+  <script>/*__JS__*/</script>
+</body>
+</html>
