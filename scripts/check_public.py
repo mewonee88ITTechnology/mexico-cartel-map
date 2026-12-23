@@ -8,10 +8,12 @@ IP = sys.argv[2] if len(sys.argv) > 2 else '104.16.230.132'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 
+args = []
+if IP and IP != '-':
+    args.append('--host-resolver-rules=MAP %s %s' % (URL.split('//')[1].split('/')[0], IP))
+
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=EXE, headless=True, args=[
-        '--host-resolver-rules=MAP %s %s' % (URL.split('//')[1].split('/')[0], IP),
-    ])
+    browser = pw.chromium.launch(executable_path=EXE, headless=True, args=args)
     ctx = browser.new_context(viewport={'width': 1366, 'height': 900}, locale='ru-RU')
     page = ctx.new_page()
     errs = []
