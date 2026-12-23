@@ -60,6 +60,15 @@ python scripts\build_site.py
 
 Скрипт читает `src/*`, `data/processed/*.json`, `data/curated/*.json` и пишет `index.html`.
 
+Чтобы собрать и сразу опубликовать обновление на GitHub Pages, запусти `publish.cmd` (сборка → коммит → push) или вручную:
+
+```powershell
+python scripts\build_site.py
+git add -A
+git commit -m "Update atlas"
+git push
+```
+
 Проверки:
 
 ```powershell
